@@ -85,3 +85,69 @@ def evaluer_situation(adolescent):
         return "Situation préoccupante : une aide extérieure est nécessaire."
 
     return "Situation à surveiller."
+
+# ==========================================
+# SYSTEME DES EMOTIONS ET TRAUMATISMES
+# ==========================================
+
+def ajouter_souvenir_difficile(adolescent, evenement):
+    if not hasattr(adolescent, "traumatismes"):
+        adolescent.traumatismes = []
+
+    adolescent.traumatismes.append(evenement)
+    adolescent.historique.append(
+        "Souvenir difficile : " + evenement
+    )
+
+    adolescent.peur += 10
+    adolescent.tristesse += 10
+
+    return "Le souvenir a ete ajoute au dossier."
+
+
+def evaluer_etat_emotionnel(adolescent):
+    if adolescent.peur >= 50:
+        return "Peur importante"
+
+    if adolescent.tristesse >= 50:
+        return "Grande tristesse"
+
+    if adolescent.colere >= 40:
+        return "Colere importante"
+
+    return "Etat emotionnel stable"
+
+
+def apporter_du_reconfort(adolescent):
+    adolescent.peur = max(0, adolescent.peur - 10)
+    adolescent.tristesse = max(0, adolescent.tristesse - 10)
+
+    adolescent.historique.append(
+        "A recu du reconfort"
+    )
+
+    return "L'adolescent a recu du reconfort."
+
+
+def journee_apaisante(adolescent):
+    adolescent.colere = max(0, adolescent.colere - 5)
+    adolescent.peur = max(0, adolescent.peur - 3)
+    adolescent.tristesse = max(0, adolescent.tristesse - 3)
+
+    adolescent.historique.append(
+        "A vecu une journee apaisante"
+    )
+
+    return "Une journee plus calme a ete enregistree."
+
+
+def consulter_dossier_emotionnel(adolescent):
+    return {
+        "colere": adolescent.colere,
+        "peur": adolescent.peur,
+        "tristesse": adolescent.tristesse,
+        "traumatismes": getattr(
+            adolescent, "traumatismes", []
+        ),
+        "historique": adolescent.historique
+    }
