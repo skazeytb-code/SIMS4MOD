@@ -1,41 +1,58 @@
-# Derrière les portes - Les Sims 4
-# Premier prototype du système familial
+# DERRIERE LES PORTES - LES SIMS 4
+# Prototype du système de conflits familiaux
 
 MOD_NAME = "Derrière les portes"
-MOD_VERSION = "0.1.0"
+MOD_VERSION = "0.2.0"
 
 
-class DossierFamilial:
-    def __init__(self, sim_id):
-        self.sim_id = sim_id
-        self.evenements = []
-        self.traumatismes = []
-        self.placements = []
-        self.etat_emotionnel = "Neutre"
-
-    def ajouter_evenement(self, evenement):
-        self.evenements.append(evenement)
-
-    def ajouter_traumatisme(self, traumatisme):
-        self.traumatismes.append(traumatisme)
-
-    def ajouter_placement(self, placement):
-        self.placements.append(placement)
+class Sim:
+    def __init__(self, nom, age, role):
+        self.nom = nom
+        self.age = age
+        self.role = role
+        self.colere = 0
+        self.tristesse = 0
+        self.peur = 0
+        self.relation_familiale = 100
+        self.historique = []
 
 
-def enregistrer_dispute(dossier, gravite):
-    dossier.ajouter_evenement(
-        f"Dispute familiale : {gravite}"
+def dispute(parent, adolescent):
+    if parent.role != "parent":
+        return "Ce Sim n'est pas le parent."
+
+    if adolescent.age != "adolescent":
+        return "Ce Sim n'est pas adolescent."
+
+    parent.colere += 10
+    adolescent.colere += 15
+    adolescent.tristesse += 10
+
+    parent.relation_familiale -= 10
+    adolescent.relation_familiale -= 10
+
+    adolescent.historique.append(
+        "Dispute avec son parent"
     )
 
+    return "Une dispute familiale a eu lieu."
 
-def signaler_violences(dossier):
-    dossier.ajouter_evenement(
-        "Signalement aux services sociaux"
+
+def intimidation(parent, adolescent):
+    adolescent.peur += 20
+    adolescent.tristesse += 15
+    adolescent.relation_familiale -= 15
+
+    adolescent.historique.append(
+        "Intimidation par son parent"
     )
 
+    return "L'adolescent a subi une intimidation."
 
-def enregistrer_deces(dossier):
-    dossier.ajouter_evenement(
-        "Décès familial : événement raconté hors écran"
+
+def demander_de_l_aide(adolescent):
+    adolescent.historique.append(
+        "A demandé de l'aide à un adulte"
     )
+
+    return "Demande d'aide enregistrée."
