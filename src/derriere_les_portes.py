@@ -151,3 +151,70 @@ def consulter_dossier_emotionnel(adolescent):
         ),
         "historique": adolescent.historique
     }
+
+# ==========================================
+# CONSEQUENCES SCOLAIRES ET SOCIALES
+# ==========================================
+
+def initialiser_vie_scolaire(adolescent):
+    adolescent.absences = 0
+    adolescent.retards = 0
+    adolescent.concentration = 100
+    adolescent.resultats_scolaires = 100
+    adolescent.isolement = 0
+    adolescent.confiance_autres = 100
+
+
+def journee_difficile_ecole(adolescent):
+    if not hasattr(adolescent, "absences"):
+        initialiser_vie_scolaire(adolescent)
+
+    adolescent.concentration = max(
+        0, adolescent.concentration - 10
+    )
+
+    adolescent.resultats_scolaires = max(
+        0, adolescent.resultats_scolaires - 5
+    )
+
+    adolescent.isolement = min(
+        100, adolescent.isolement + 5
+    )
+
+    return "Journee scolaire difficile enregistree."
+
+
+def absence_scolaire(adolescent):
+    if not hasattr(adolescent, "absences"):
+        initialiser_vie_scolaire(adolescent)
+
+    adolescent.absences += 1
+
+    return "Une absence scolaire a ete enregistree."
+
+
+def se_confier_a_un_professeur(adolescent):
+    adolescent.confiance_autres = min(
+        100, adolescent.confiance_autres + 10
+    )
+
+    adolescent.isolement = max(
+        0, adolescent.isolement - 10
+    )
+
+    adolescent.historique.append(
+        "S'est confie a un professeur"
+    )
+
+    return "Le professeur a ecoute l'adolescent."
+
+
+def consulter_situation_scolaire(adolescent):
+    return {
+        "absences": adolescent.absences,
+        "retards": adolescent.retards,
+        "concentration": adolescent.concentration,
+        "resultats": adolescent.resultats_scolaires,
+        "isolement": adolescent.isolement,
+        "confiance": adolescent.confiance_autres
+    }
