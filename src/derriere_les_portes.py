@@ -56,3 +56,32 @@ def demander_de_l_aide(adolescent):
     )
 
     return "Demande d'aide enregistrée."
+def confrontation_physique(parent, adolescent):
+    adolescent.peur += 25
+    adolescent.tristesse += 20
+    adolescent.relation_familiale -= 25
+
+    parent.colere += 15
+
+    adolescent.historique.append(
+        "Confrontation physique avec son parent"
+    )
+
+    return "Confrontation terminée. Des conséquences sont enregistrées."
+
+
+def intervention_proche(adolescent, proche):
+    adolescent.historique.append(
+        f"{proche} est intervenu pendant le conflit"
+    )
+
+    adolescent.peur = max(0, adolescent.peur - 10)
+
+    return "Un proche est intervenu pour protéger l'adolescent."
+
+
+def evaluer_situation(adolescent):
+    if adolescent.peur >= 40 or adolescent.tristesse >= 50:
+        return "Situation préoccupante : une aide extérieure est nécessaire."
+
+    return "Situation à surveiller."
