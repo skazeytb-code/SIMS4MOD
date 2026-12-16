@@ -218,3 +218,47 @@ def consulter_situation_scolaire(adolescent):
         "isolement": adolescent.isolement,
         "confiance": adolescent.confiance_autres
     }
+
+# ==========================================
+# CONSEQUENCES SUR LES FRERES ET SOEURS
+# ==========================================
+
+def assister_a_une_dispute(enfant):
+    enfant.peur += 15
+    enfant.tristesse += 10
+
+    enfant.historique.append(
+        "A assiste a une dispute familiale"
+    )
+
+    return "L'enfant a ete temoin d'une dispute."
+
+
+def proteger_un_frere_soeur(enfant, frere_soeur):
+    enfant.historique.append(
+        "A tente de proteger " + frere_soeur
+    )
+
+    enfant.colere += 10
+
+    return "Tentative de protection enregistree."
+
+
+def rassurer_fratrie(enfant):
+    enfant.peur = max(0, enfant.peur - 10)
+    enfant.tristesse = max(0, enfant.tristesse - 10)
+
+    enfant.historique.append(
+        "A recu du soutien familial"
+    )
+
+    return "Un moment de soutien a ete enregistre."
+
+
+def consulter_histoire_familiale(enfant):
+    return {
+        "evenements": enfant.historique,
+        "peur": enfant.peur,
+        "tristesse": enfant.tristesse,
+        "colere": enfant.colere
+    }
